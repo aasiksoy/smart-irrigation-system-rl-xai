@@ -226,3 +226,7 @@ days in Nicosia/Seville).
 **Experiments for the intermediate report: done.**
 **Next (after the report):** sensor noise on the moisture readings (main limitation of B),
 AquaCrop transfer (Elif), SHAP.
+
+- Noise 0.002 (realistic: good sensor, readings averaged over the day): A 87%, A + B 84% gap closed. B: 100% false alarms, θ error +0.070.
+  Reason: the single-day detector compares two readings (noise ≈ √2 × 0.002 × 600 mm ≈ 1.7 mm) with a daily use of ~1–5 mm and a 2% margin → needs ~0.0001 precision.
+- Decision: main pipeline = A (robust to noise). B only works with a perfect sensor → reported as a limitation.
