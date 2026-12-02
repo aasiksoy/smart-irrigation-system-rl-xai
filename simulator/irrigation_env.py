@@ -9,12 +9,12 @@ class IrrigationEnv(gym.Env):
     IRRIGATION_LEVELS = [0.0, 5.0, 10.0, 15.0, 20.0]
     OBS_SCALE = np.array([0.5, 10.0, 50.0, 50.0, 1.0], dtype=np.float32)
     ROOT_DEPTH_MM = 600.0   # known root depth (0.6 m), to turn a theta change into mm
-    STRESS_MARGIN = 0.02    # water use must be at least 2% below normal to count as stress
 
     def __init__(self, soil_options: list[SoilParams], weather_options,
                  crop: CropParams = None, informed: bool = False, remember_start: bool = False,
                  observe_et0: bool = True, forecast: str = "perfect", stress_memory: bool = False,
-                 start_range=None):
+                 start_range=None, sensor_noise: float = 0.0, stress_window_mm: float = 0.0,
+                 stress_margin: float = 0.02):
         """
         soil_options: list of SoilParams; one is picked at random each episode
         weather_options: list of seasons, each a list of (rain_mm, et0_mm) per day
@@ -27,6 +27,14 @@ class IrrigationEnv(gym.Env):
             the soil moisture on the day it was first detected (see _detect_stress)
         start_range: None = every season starts at field capacity; (low, high) = the season
             starts at a random fraction in [low, high] of the plant-available water
+        sensor_noise: standard deviation of the random error on each soil-moisture reading
+            (0 = perfect sensor). The agent, A and B all use the noisy reading; the true soil
+            water in the simulator stays exact.
+        stress_window_mm: 0 = B judges each dry day on its own (the original detector).
+            > 0 = B judges the last dry days together, until an unstressed crop would have
+            used at least this many mm; this averages out sensor noise (see _detect_stress)
+        stress_margin: how much less than normal the crop must use to count as stressed
+            (0.02 = 2%, the original value)
         """
         super().__init__()
         self.soil_options = soil_options
@@ -47,6 +55,12 @@ class IrrigationEnv(gym.Env):
         self.stress_seen = 0.0
         self.theta_stress = 0.0
         self.stress_day = -1
+        self.sensor_noise = sensor_noise
+        self.stress_window_mm = stress_window_mm
+        self.stress_margin = stress_margin
+        self.theta_read = 0.0
+        self.dry_days = []
+        self.detect_true_ks = 1.0
 
         self.action_space = spaces.Discrete(len(self.IRRIGATION_LEVELS))
 
@@ -69,9 +83,16 @@ class IrrigationEnv(gym.Env):
         self.observation_space = spaces.Box(low=low, high=high, dtype=np.float32)
 
 
+    def _read_sensor(self):
+        """The soil-moisture reading: the true value plus random sensor noise."""
+        theta = theta_from_w(self.w, self.soil)
+        if self.sensor_noise > 0.0:
+            theta = float(np.clip(theta + self.np_random.normal(0.0, self.sensor_noise), 0.0, 1.0))
+        return theta
+
     def _get_obs(self):
 
-        theta = theta_from_w(self.w, self.soil)
+        theta = self.theta_read
         rain_today, et0 = self.weather[self.day]
 
         if len(self.weather) == self.day + 1 :
@@ -94,10 +115,10 @@ class IrrigationEnv(gym.Env):
                        dtype=np.float32) / self.OBS_SCALE
 
         if self.remember_start:
-            obs = np.concatenate([obs, np.array([self.theta_start / 0.5], dtype=np.float32)])
+            obs = np.concatenate([obs, np.array([min(self.theta_start / 0.5, 1.0)], dtype=np.float32)])
 
         if self.stress_memory:
-            memory = np.array([self.stress_seen, self.theta_stress / 0.5], dtype=np.float32)
+            memory = np.array([self.stress_seen, min(self.theta_stress / 0.5, 1.0)], dtype=np.float32)
             obs = np.concatenate([obs, memory])
 
         if self.informed:
@@ -119,12 +140,15 @@ class IrrigationEnv(gym.Env):
         else:
             fraction = self.np_random.uniform(self.start_range[0], self.start_range[1])
             self.w = self.soil.w_wp + fraction * (self.soil.w_fc - self.soil.w_wp)
-        self.theta_start = theta_from_w(self.w, self.soil)
+        self.theta_read = self._read_sensor()
+        self.theta_start = self.theta_read
         if self.forecast == "noisy":
             self.rain_forecast = self._make_noisy_forecast()
         self.stress_seen = 0.0
         self.theta_stress = 0.0
         self.stress_day = -1
+        self.dry_days = []
+        self.detect_true_ks = 1.0
         self.day = 0
         observation = self._get_obs()
         info = self._get_info()
@@ -149,7 +173,7 @@ class IrrigationEnv(gym.Env):
                 forecast[day] = self.np_random.exponential(false_mean)
         return np.minimum(forecast, 200.0)
 
-    def _detect_stress(self, theta_before, theta_after, rain, irrigation, et0):
+    def _detect_stress(self, theta_before, theta_after, rain, irrigation, et0, true_ks=1.0):
         """Detect crop stress from the soil-moisture sensor alone.
 
         On a day without rain or irrigation, with the soil below field capacity (so nothing
@@ -158,17 +182,42 @@ class IrrigationEnv(gym.Env):
         moisture at the start of that day is remembered: it is just below the stress
         threshold. Uses only what a farmer knows: sensor readings, rain, own irrigation,
         ET0, the crop curve, the root depth and the day-0 reading (field capacity).
+
+        With stress_window_mm > 0, the recent dry days are judged together: going back from
+        today, take the shortest run of dry days in which an unstressed crop would have used
+        at least stress_window_mm. The sensor noise then only enters through the first and
+        last reading of that run, which is small compared with many days of water use. Rain
+        or irrigation ends the run. The reading at the end of the run is remembered.
+        true_ks is only stored to count false alarms afterwards; the agent never sees it.
         """
         if rain > 0.0 or irrigation > 0.0 or theta_before > self.theta_start:
+            self.dry_days = []
             return
         potential = self.crop.kc(self.day) * et0
-        if potential < 0.1:
+
+        if self.stress_window_mm <= 0.0:
+            if potential < 0.1:
+                return
+            used = (theta_before - theta_after) * self.ROOT_DEPTH_MM
+            if used < (1.0 - self.stress_margin) * potential:
+                self.stress_seen = 1.0
+                self.theta_stress = theta_before
+                self.stress_day = self.day
+                self.detect_true_ks = true_ks
             return
-        used = (theta_before - theta_after) * self.ROOT_DEPTH_MM
-        if used < (1.0 - self.STRESS_MARGIN) * potential:
-            self.stress_seen = 1.0
-            self.theta_stress = theta_before
-            self.stress_day = self.day
+
+        self.dry_days.append((theta_before, theta_after, potential, true_ks))
+        expected = 0.0
+        for k in range(len(self.dry_days) - 1, -1, -1):
+            expected += self.dry_days[k][2]
+            if expected >= self.stress_window_mm:
+                used = (self.dry_days[k][0] - theta_after) * self.ROOT_DEPTH_MM
+                if used < (1.0 - self.stress_margin) * expected:
+                    self.stress_seen = 1.0
+                    self.theta_stress = theta_after
+                    self.stress_day = self.day
+                    self.detect_true_ks = true_ks
+                return
 
     def _get_info(self):
         """Extra information for debugging and plots, not seen by the agent."""
@@ -192,12 +241,13 @@ class IrrigationEnv(gym.Env):
     def step(self, action):
         irrigation = self.IRRIGATION_LEVELS[action]
         rain_today, et0 = self.weather[self.day]
-        theta_before = theta_from_w(self.w, self.soil)
+        theta_before = self.theta_read
         self.w, day_log = step_day(self.w, rain_today, irrigation, et0, self.day, self.soil, self.crop)
+        self.theta_read = self._read_sensor()
 
         if self.stress_memory and self.stress_seen == 0.0:
-            self._detect_stress(theta_before, theta_from_w(self.w, self.soil),
-                                rain_today, irrigation, et0)
+            self._detect_stress(theta_before, self.theta_read,
+                                rain_today, irrigation, et0, day_log["ks"])
 
         reward = self._compute_reward(irrigation, day_log)
 

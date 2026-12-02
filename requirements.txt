@@ -27,4 +27,4 @@ pytest
 openmeteo-requests
 requests-cache
 retry-requests
-aquacrop
+aquacrop==3.1.0

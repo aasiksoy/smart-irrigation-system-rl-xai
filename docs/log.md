@@ -230,3 +230,29 @@ AquaCrop transfer (Elif), SHAP.
 - Noise 0.002 (realistic: good sensor, readings averaged over the day): A 87%, A + B 84% gap closed. B: 100% false alarms, θ error +0.070.
   Reason: the single-day detector compares two readings (noise ≈ √2 × 0.002 × 600 mm ≈ 1.7 mm) with a daily use of ~1–5 mm and a 2% margin → needs ~0.0001 precision.
 - Decision: main pipeline = A (robust to noise). B only works with a perfect sensor → reported as a limitation.
+
+## AquaCrop zero-shot transfer (2 Dec)
+Setup: FAO-56 real-weather models (pipeline_openmeteo, 10 seeds) run unchanged in AquaCrop 3.1.0
+(0.6 m soil profile, Zmax 0.6, p_up2 0.5), 20 unseen test soils x 8 test years per site.
+Stressed day = Tr/TrPot < 0.99.
+
+| agent    | Leuven        | Nicosia        | Seville        |
+| blind    | -10.46 ± 0.74 | -26.82 ± 3.01  | -25.68 ± 2.27  |
+| informed |  -5.27 ± 1.15 | -19.75 ± 5.59  | -19.50 ± 4.87  |
+| A        |  -5.68 ± 0.81 | -17.96 ± 2.76  | -17.47 ± 2.35  |
+| A + B    |  -5.21 ± 0.75 | -14.91 ± 0.95  | -15.67 ± 1.11  |
+
+- Transfer works: all soil-aware agents far better than blind without retraining.
+- A ≈ informed in Leuven; A better and more stable in hot sites (informed varies -13 to -31 over seeds):
+  measuring the soil transfers better than knowing FAO-56 soil parameters.
+- A + B best and most stable, but B has 90-96% false alarms (θ error +0.05): the too-high stress
+  point makes the agent irrigate earlier, which suits AquaCrop's crop (likely stressed earlier at
+  high ET0). B acts as a caution signal, not an accurate measurement.
+- Informed is not an upper bound in AquaCrop → report reward / stress days / yield, not gap closed.
+Baselines (reward, Leuven / Nicosia / Seville): zero -39.1 / -49.0 / -46.2; daily 10 mm -75.4 / -52.4 / -53.2;
+fixed 5 mm/3 d -19.2 / -63.6 / -55.9; threshold (knows soil, FAO-56 stress point) -8.7 / -32.5 / -27.8.
+- All PPO agents beat all baselines.
+- Threshold rule is worse than blind PPO in hot sites (45 stressed days in Nicosia): AquaCrop's crop is
+  stressed before the FAO-56 stress point → FAO-56 soil knowledge does not transfer; measuring (A) does.
+- "Refill to FC" = "threshold 20 mm" (deficit at the stress point is always ≥ 24 mm → always 20 mm). Report one.
+- No irrigation: crop dies early in hot sites (ends day ~70, yield ≈ 0).
