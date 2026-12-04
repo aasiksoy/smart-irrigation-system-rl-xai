@@ -256,3 +256,34 @@ fixed 5 mm/3 d -19.2 / -63.6 / -55.9; threshold (knows soil, FAO-56 stress point
   stressed before the FAO-56 stress point → FAO-56 soil knowledge does not transfer; measuring (A) does.
 - "Refill to FC" = "threshold 20 mm" (deficit at the stress point is always ≥ 24 mm → always 20 mm). Report one.
 - No irrigation: crop dies early in hot sites (ends day ~70, yield ≈ 0).
+
+## AquaCrop fine-tuning (2 Dec)
+FAO-56 models fine-tuned 100k steps on AquaCrop (training soils seed 0, train years 1990-2015,
+lr 1e-4), 10 seeds, same test set. Zero-shot rerun gave identical numbers (reproducible).
+
+| agent    | Leuven zs → ft  | Nicosia zs → ft  | Seville zs → ft  |
+| blind    | -10.46 → -9.05  | -26.82 → -21.94  | -25.68 → -22.72  |
+| informed |  -5.27 → -3.66  | -19.75 → -13.14  | -19.50 → -13.91  |
+| A        |  -5.68 → -4.76  | -17.96 → -14.51  | -17.47 → -14.99  |
+| A + B    |  -5.21 → -4.77  | -14.91 → -14.77  | -15.67 → -15.57  |
+
+- Fine-tuning helps every agent; informed gains most (std 5.6 → 0.7, stressed days 22 → 4 in Nicosia).
+- After fine-tuning: A closes 80% (Leuven), 84% (Nicosia), 88% (Seville) of the gap, as in FAO-56.
+- B adds nothing after fine-tuning (A + B ≈ A): its zero-shot advantage was only extra irrigation.
+- Blind stays poor and unstable (seed 1 got worse: -37.8 in Nicosia).
+- Story: zero-shot, measuring (A) transfers better than knowing parameters; after adaptation, informed
+  is best again but A recovers 80-88% with one sensor reading instead of a soil lab analysis.
+
+## SHAP analysis (4 Dec)
+agents/xai/shap_analysis.py; explains expected irrigation (mm) = Σ P(action) × dose; exact SHAP,
+300 days explained, 100 background days per condition; 10 seeds.
+- Deficit test (A agent): shift θ only 3.14 ± 0.68 mm, A only 2.97 ± 0.74, both together
+  0.33 ± 0.19 (FAO-56); AquaCrop fine-tuned 3.57 / 3.73 / 0.35 → the agent uses A − θ
+  (FAO-56 depletion) without being told.
+- Irrigation vs deficit: starts at 10-20 mm, levels off ~6 mm/day from 30 mm; FAO-56 stress
+  starts at ~44 mm (mean RAW); deficit never above 50 mm → irrigates before stress.
+- A agent: θ 39%, A 32% of |SHAP| (~70% measured soil info); rain forecast ~4%.
+- Fine-tuning: season progress 6.6 → 16.6% (A), 6.1 → 12.6% (informed); adaptation = timing.
+- Informed's reliance on wp + fc stays ~37% after fine-tuning: SHAP shares show how much,
+  not how an input is used; the failure is not explained by over-reliance on parameters.
+- Zero-shot vs home = same model on different days; the real comparison is zero-shot vs fine-tuned.
