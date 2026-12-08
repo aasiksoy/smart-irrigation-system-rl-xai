@@ -1,0 +1,149 @@
+nohup: ignoring input
+[0.7 min] A, seed 0, offset 0 mm done
+[1.3 min] A, seed 0, offset 5 mm done
+[1.9 min] A, seed 0, offset 10 mm done
+[2.5 min] A, seed 0, offset 15 mm done
+[3.2 min] A, seed 0, offset 20 mm done
+[3.8 min] informed, seed 0, offset 0 mm done
+[4.4 min] informed, seed 0, offset 5 mm done
+[5.0 min] informed, seed 0, offset 10 mm done
+[5.7 min] informed, seed 0, offset 15 mm done
+[6.3 min] informed, seed 0, offset 20 mm done
+[6.9 min] A, seed 1, offset 0 mm done
+[7.6 min] A, seed 1, offset 5 mm done
+[8.2 min] A, seed 1, offset 10 mm done
+[8.8 min] A, seed 1, offset 15 mm done
+[9.4 min] A, seed 1, offset 20 mm done
+[10.1 min] informed, seed 1, offset 0 mm done
+[10.7 min] informed, seed 1, offset 5 mm done
+[11.3 min] informed, seed 1, offset 10 mm done
+[12.0 min] informed, seed 1, offset 15 mm done
+[12.6 min] informed, seed 1, offset 20 mm done
+[13.2 min] A, seed 2, offset 0 mm done
+[13.9 min] A, seed 2, offset 5 mm done
+[14.5 min] A, seed 2, offset 10 mm done
+[15.1 min] A, seed 2, offset 15 mm done
+[15.7 min] A, seed 2, offset 20 mm done
+[16.4 min] informed, seed 2, offset 0 mm done
+[17.0 min] informed, seed 2, offset 5 mm done
+[17.7 min] informed, seed 2, offset 10 mm done
+[18.3 min] informed, seed 2, offset 15 mm done
+[18.9 min] informed, seed 2, offset 20 mm done
+[19.5 min] A, seed 3, offset 0 mm done
+[20.2 min] A, seed 3, offset 5 mm done
+[20.8 min] A, seed 3, offset 10 mm done
+[21.4 min] A, seed 3, offset 15 mm done
+[22.1 min] A, seed 3, offset 20 mm done
+[22.7 min] informed, seed 3, offset 0 mm done
+[23.3 min] informed, seed 3, offset 5 mm done
+[24.0 min] informed, seed 3, offset 10 mm done
+[24.6 min] informed, seed 3, offset 15 mm done
+[25.2 min] informed, seed 3, offset 20 mm done
+[25.9 min] A, seed 4, offset 0 mm done
+[26.5 min] A, seed 4, offset 5 mm done
+[27.1 min] A, seed 4, offset 10 mm done
+[27.7 min] A, seed 4, offset 15 mm done
+[28.4 min] A, seed 4, offset 20 mm done
+[29.0 min] informed, seed 4, offset 0 mm done
+[29.6 min] informed, seed 4, offset 5 mm done
+[30.3 min] informed, seed 4, offset 10 mm done
+[30.9 min] informed, seed 4, offset 15 mm done
+[31.5 min] informed, seed 4, offset 20 mm done
+[32.2 min] A, seed 5, offset 0 mm done
+[32.8 min] A, seed 5, offset 5 mm done
+[33.4 min] A, seed 5, offset 10 mm done
+[34.0 min] A, seed 5, offset 15 mm done
+[34.7 min] A, seed 5, offset 20 mm done
+[35.3 min] informed, seed 5, offset 0 mm done
+[35.9 min] informed, seed 5, offset 5 mm done
+[36.6 min] informed, seed 5, offset 10 mm done
+[37.2 min] informed, seed 5, offset 15 mm done
+[37.8 min] informed, seed 5, offset 20 mm done
+[38.5 min] A, seed 6, offset 0 mm done
+[39.1 min] A, seed 6, offset 5 mm done
+[39.7 min] A, seed 6, offset 10 mm done
+[40.4 min] A, seed 6, offset 15 mm done
+[41.0 min] A, seed 6, offset 20 mm done
+[41.6 min] informed, seed 6, offset 0 mm done
+[42.2 min] informed, seed 6, offset 5 mm done
+[42.9 min] informed, seed 6, offset 10 mm done
+[43.5 min] informed, seed 6, offset 15 mm done
+[44.1 min] informed, seed 6, offset 20 mm done
+[44.7 min] A, seed 7, offset 0 mm done
+[45.4 min] A, seed 7, offset 5 mm done
+[46.0 min] A, seed 7, offset 10 mm done
+[46.6 min] A, seed 7, offset 15 mm done
+[47.2 min] A, seed 7, offset 20 mm done
+[47.9 min] informed, seed 7, offset 0 mm done
+[48.5 min] informed, seed 7, offset 5 mm done
+[49.1 min] informed, seed 7, offset 10 mm done
+[49.7 min] informed, seed 7, offset 15 mm done
+[50.4 min] informed, seed 7, offset 20 mm done
+[51.0 min] A, seed 8, offset 0 mm done
+[51.6 min] A, seed 8, offset 5 mm done
+[52.3 min] A, seed 8, offset 10 mm done
+[52.9 min] A, seed 8, offset 15 mm done
+[53.5 min] A, seed 8, offset 20 mm done
+[54.2 min] informed, seed 8, offset 0 mm done
+[54.8 min] informed, seed 8, offset 5 mm done
+[55.4 min] informed, seed 8, offset 10 mm done
+[56.0 min] informed, seed 8, offset 15 mm done
+[56.7 min] informed, seed 8, offset 20 mm done
+[57.3 min] A, seed 9, offset 0 mm done
+[57.9 min] A, seed 9, offset 5 mm done
+[58.6 min] A, seed 9, offset 10 mm done
+[59.2 min] A, seed 9, offset 15 mm done
+[59.8 min] A, seed 9, offset 20 mm done
+[60.4 min] informed, seed 9, offset 0 mm done
+[61.1 min] informed, seed 9, offset 5 mm done
+[61.7 min] informed, seed 9, offset 10 mm done
+[62.3 min] informed, seed 9, offset 15 mm done
+[63.0 min] informed, seed 9, offset 20 mm done
+
+=== Effect of a caution offset on the SAME trained agents (10 seeds, 10 unseen soils x 8 test years per site) ===
+reward change vs. offset 0 (mean, [95% CI], seeds improved); positive = better
+
+FAO-56 | A
+site     |                  +5 mm |                 +10 mm |                 +15 mm |                 +20 mm
+leuven   |     +0.08 [±0.36] 6/10 |     -0.40 [±0.70] 3/10 |     -1.61 [±1.49] 1/10 |     -3.96 [±2.85] 1/10
+nicosia  |     -0.43 [±0.48] 1/10 |     -1.62 [±1.49] 0/10 |     -3.90 [±2.56] 0/10 |     -7.58 [±3.59] 0/10
+seville  |     -0.55 [±0.60] 0/10 |     -1.82 [±1.55] 0/10 |     -4.21 [±2.50] 0/10 |     -7.71 [±3.48] 0/10
+
+FAO-56 | informed
+site     |                  +5 mm |                 +10 mm |                 +15 mm |                 +20 mm
+leuven   |     -0.24 [±0.17] 0/10 |     -0.79 [±0.52] 0/10 |     -1.82 [±1.12] 0/10 |     -3.62 [±1.87] 0/10
+nicosia  |     -0.42 [±0.39] 0/10 |     -1.27 [±0.96] 0/10 |     -2.80 [±1.68] 0/10 |     -5.42 [±2.42] 0/10
+seville  |     -0.47 [±0.41] 0/10 |     -1.37 [±0.95] 0/10 |     -2.91 [±1.60] 0/10 |     -5.61 [±2.31] 0/10
+
+AquaCrop | A
+site     |                  +5 mm |                 +10 mm |                 +15 mm |                 +20 mm
+leuven   |     +0.72 [±0.47] 9/10 |     +0.91 [±0.78] 8/10 |     +0.54 [±1.10] 6/10 |     -0.44 [±1.53] 6/10
+nicosia  |     +2.52 [±1.08] 9/10 |     +3.78 [±1.84] 9/10 |     +3.84 [±2.54] 9/10 |     +2.86 [±3.29] 8/10
+seville  |     +1.80 [±0.86] 9/10 |     +2.59 [±1.48] 9/10 |     +2.49 [±2.11] 9/10 |     +1.45 [±2.87] 6/10
+
+AquaCrop | informed
+site     |                  +5 mm |                 +10 mm |                 +15 mm |                 +20 mm
+leuven   |     +0.85 [±0.73] 7/10 |     +0.86 [±1.17] 7/10 |     +0.30 [±1.46] 6/10 |     -0.66 [±1.77] 5/10
+nicosia  |     +3.59 [±2.12] 7/10 |     +5.26 [±3.67] 7/10 |     +5.25 [±4.44] 7/10 |     +4.48 [±4.99] 7/10
+seville  |     +2.91 [±1.72] 7/10 |     +4.32 [±3.05] 7/10 |     +4.36 [±3.85] 7/10 |     +3.64 [±4.46] 7/10
+
+irrigation (mm) and stressed days, mean over seeds
+                          reward                             irrigation                                 stressed                         
+offset_mm                     0      5      10     15     20         0       5       10      15      20       0      5     10    15    20
+world    agent    site                                                                                                                   
+AquaCrop A        leuven   -5.82  -5.10  -4.91  -5.28  -6.26     143.16  158.76  177.45  203.01  237.04     6.04   3.49  1.77  0.55  0.07
+                  nicosia -18.31 -15.79 -14.54 -14.47 -15.46     607.71  633.53  659.23  688.76  726.27    14.32   8.36  4.41  1.89  1.13
+                  seville -17.53 -15.73 -14.95 -15.04 -16.09     618.36  640.82  665.42  694.42  732.04    12.30   7.57  4.21  2.32  1.76
+         informed leuven   -5.26  -4.41  -4.40  -4.96  -5.92     138.04  153.17  170.59  193.04  223.24     6.46   2.79  0.69  0.11  0.04
+                  nicosia -19.41 -15.82 -14.15 -14.17 -14.93     588.84  615.52  642.61  670.69  703.16    21.38  13.04  5.88  2.32  1.25
+                  seville -19.23 -16.33 -14.91 -14.87 -15.60     599.38  624.30  649.61  677.32  709.34    19.63  12.14  6.05  3.05  1.96
+FAO-56   A        leuven   -5.32  -5.24  -5.72  -6.92  -9.28     185.51  195.35  211.34  243.52  304.54     2.28   0.48  0.04  0.00  0.00
+                  nicosia -12.77 -13.20 -14.40 -16.68 -20.35     625.67  639.59  672.00  731.24  825.23     0.34   0.02  0.00  0.00  0.00
+                  seville -13.68 -14.22 -15.49 -17.88 -21.39     642.62  659.48  693.84  755.93  845.61     0.30   0.02  0.00  0.00  0.00
+         informed leuven   -4.83  -5.07  -5.62  -6.65  -8.45     180.84  190.50  206.47  234.26  281.39     0.65   0.01  0.00  0.00  0.00
+                  nicosia -12.64 -13.06 -13.91 -15.44 -18.06     618.72  632.13  655.74  696.16  763.87     0.25   0.01  0.00  0.00  0.00
+                  seville -13.55 -14.01 -14.91 -16.45 -19.16     635.77  650.31  675.16  715.88  785.82     0.27   0.00  0.00  0.00  0.00
+
+AquaCrop hot sites: Spearman(reward without offset, gain at +10 mm) = -0.96 (p = 2e-11)
+(negative = the agents that transferred worst gain most from extra caution)
+[63.0 min] done; files in results/caution/
