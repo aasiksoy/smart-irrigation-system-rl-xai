@@ -1,0 +1,62 @@
+[0.0 min] 20 test soils, leuven 8 seasons, nicosia 8 seasons, seville 8 seasons
+[1.2 min] zeroshot, blind, seed 0 | leuven -10.23 | nicosia -28.89 | seville -26.89
+[2.3 min] zeroshot, informed, seed 0 | leuven  -5.96 | nicosia -22.38 | seville -21.83
+[3.4 min] zeroshot, A, seed 0 | leuven  -5.43 | nicosia -16.96 | seville -16.85
+[4.5 min] zeroshot, A + B, seed 0 | leuven  -5.70 | nicosia -15.41 | seville -15.94
+[5.7 min] zeroshot, blind, seed 1 | leuven -10.38 | nicosia -22.07 | seville -22.61
+[6.8 min] zeroshot, informed, seed 1 | leuven  -6.85 | nicosia -26.49 | seville -25.16
+[7.9 min] zeroshot, A, seed 1 | leuven  -4.81 | nicosia -15.57 | seville -15.58
+[9.0 min] zeroshot, A + B, seed 1 | leuven  -4.40 | nicosia -14.21 | seville -14.93
+[10.2 min] zeroshot, blind, seed 2 | leuven  -9.71 | nicosia -31.96 | seville -30.00
+[11.3 min] zeroshot, informed, seed 2 | leuven  -5.34 | nicosia -18.38 | seville -17.36
+[12.5 min] zeroshot, A, seed 2 | leuven  -4.74 | nicosia -15.26 | seville -15.21
+[13.6 min] zeroshot, A + B, seed 2 | leuven  -4.80 | nicosia -14.78 | seville -15.59
+[14.7 min] zeroshot, blind, seed 3 | leuven  -9.60 | nicosia -26.76 | seville -24.93
+[15.8 min] zeroshot, informed, seed 3 | leuven  -5.21 | nicosia -22.40 | seville -22.31
+[17.0 min] zeroshot, A, seed 3 | leuven  -6.10 | nicosia -20.75 | seville -19.77
+[18.1 min] zeroshot, A + B, seed 3 | leuven  -4.78 | nicosia -13.84 | seville -14.71
+[19.2 min] zeroshot, blind, seed 4 | leuven -10.06 | nicosia -28.82 | seville -25.96
+[20.3 min] zeroshot, informed, seed 4 | leuven  -3.74 | nicosia -13.35 | seville -14.47
+[21.4 min] zeroshot, A, seed 4 | leuven  -6.03 | nicosia -22.13 | seville -21.69
+[22.5 min] zeroshot, A + B, seed 4 | leuven  -6.70 | nicosia -16.34 | seville -17.49
+[23.6 min] zeroshot, blind, seed 5 | leuven -11.17 | nicosia -21.71 | seville -21.36
+[24.7 min] zeroshot, informed, seed 5 | leuven  -7.33 | nicosia -31.18 | seville -29.61
+[25.8 min] zeroshot, A, seed 5 | leuven  -6.57 | nicosia -21.95 | seville -20.53
+[27.0 min] zeroshot, A + B, seed 5 | leuven  -4.83 | nicosia -13.92 | seville -14.39
+[28.1 min] zeroshot, blind, seed 6 | leuven -10.69 | nicosia -25.00 | seville -25.44
+[29.2 min] zeroshot, informed, seed 6 | leuven  -3.87 | nicosia -13.23 | seville -14.12
+[30.3 min] zeroshot, A, seed 6 | leuven  -6.50 | nicosia -19.09 | seville -17.90
+[31.5 min] zeroshot, A + B, seed 6 | leuven  -6.42 | nicosia -16.21 | seville -17.36
+[32.6 min] zeroshot, blind, seed 7 | leuven  -9.57 | nicosia -28.27 | seville -26.29
+[33.7 min] zeroshot, informed, seed 7 | leuven  -4.50 | nicosia -18.43 | seville -18.86
+[34.8 min] zeroshot, A, seed 7 | leuven  -4.69 | nicosia -14.35 | seville -14.87
+[36.0 min] zeroshot, A + B, seed 7 | leuven  -4.71 | nicosia -15.29 | seville -15.92
+[37.1 min] zeroshot, blind, seed 8 | leuven -11.64 | nicosia -28.22 | seville -27.10
+[38.2 min] zeroshot, informed, seed 8 | leuven  -4.28 | nicosia -14.26 | seville -15.04
+[39.4 min] zeroshot, A, seed 8 | leuven  -4.98 | nicosia -15.40 | seville -14.89
+[40.5 min] zeroshot, A + B, seed 8 | leuven  -4.88 | nicosia -15.60 | seville -16.29
+[41.6 min] zeroshot, blind, seed 9 | leuven -11.54 | nicosia -26.45 | seville -26.21
+[42.8 min] zeroshot, informed, seed 9 | leuven  -5.65 | nicosia -17.42 | seville -16.25
+[43.9 min] zeroshot, A, seed 9 | leuven  -6.98 | nicosia -18.12 | seville -17.41
+[45.0 min] zeroshot, A + B, seed 9 | leuven  -4.83 | nicosia -13.55 | seville -14.09
+
+=== zeroshot | leuven (mean +- std over seeds) ===
+agent      |         reward |           95% CI | gap closed | irrig mm | stress d | drain mm | yield t/ha | B: detected, false alarms, theta error
+blind      | -10.46 +- 0.74 | [-11.01,  -9.90] |         0% |      198 |     10.8 |       75 |      12.14
+informed   |  -5.27 +- 1.15 | [ -6.14,  -4.41] |       100% |      138 |      6.4 |       35 |      12.51
+A          |  -5.68 +- 0.81 | [ -6.30,  -5.07] |        92% |      144 |      5.6 |       36 |      12.47
+A + B      |  -5.21 +- 0.75 | [ -5.77,  -4.64] |       101% |      193 |      1.0 |       54 |      12.81 | 100%,  90%, +0.049
+
+=== zeroshot | nicosia (mean +- std over seeds) ===
+agent      |         reward |           95% CI | gap closed | irrig mm | stress d | drain mm | yield t/ha | B: detected, false alarms, theta error
+blind      | -26.82 +- 3.01 | [-29.09, -24.54] |         0% |      682 |     25.2 |       68 |      12.49
+informed   | -19.75 +- 5.59 | [-23.97, -15.54] |       100% |      587 |     22.0 |        2 |      13.29
+A          | -17.96 +- 2.76 | [-20.04, -15.88] |       125% |      608 |     13.9 |        2 |      13.55
+A + B      | -14.91 +- 0.95 | [-15.63, -14.19] |       168% |      676 |      3.3 |       14 |      14.53 |  99%,  93%, +0.050
+
+=== zeroshot | seville (mean +- std over seeds) ===
+agent      |         reward |           95% CI | gap closed | irrig mm | stress d | drain mm | yield t/ha | B: detected, false alarms, theta error
+blind      | -25.68 +- 2.27 | [-27.39, -23.97] |         0% |      707 |     21.4 |       89 |      13.20
+informed   | -19.50 +- 4.87 | [-23.17, -15.83] |       100% |      597 |     20.1 |       16 |      13.59
+A          | -17.47 +- 2.35 | [-19.24, -15.70] |       133% |      618 |     12.0 |       16 |      13.89
+A + B      | -15.67 +- 1.11 | [-16.51, -14.83] |       162% |      684 |      3.9 |       30 |      14.53 |  97%,  96%, +0.053

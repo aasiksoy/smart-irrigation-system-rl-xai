@@ -1,0 +1,30 @@
+
+=== baseline / Zero irrigation ===
+site     |   reward | irrig mm | stress d | drain mm | yield t/ha | end day | n
+leuven   |   -39.05 |        0 |     42.5 |       28 |       7.51 |     123 | 160
+nicosia  |   -48.97 |        0 |     48.9 |        2 |       0.11 |      74 | 160
+seville  |   -46.21 |        0 |     41.0 |       16 |       0.08 |      70 | 160
+
+=== baseline / Daily 10 mm ===
+site     |   reward | irrig mm | stress d | drain mm | yield t/ha | end day | n
+leuven   |   -75.41 |     1320 |     37.4 |     1119 |      11.45 |     132 | 160
+nicosia  |   -52.43 |     1320 |     26.2 |      613 |      13.71 |     132 | 160
+seville  |   -53.18 |     1320 |     26.8 |      616 |      13.71 |     132 | 160
+
+=== baseline / Fixed (5 mm every 3 days) ===
+site     |   reward | irrig mm | stress d | drain mm | yield t/ha | end day | n
+leuven   |   -19.20 |      220 |     18.7 |       92 |      11.52 |     132 | 160
+nicosia  |   -63.56 |      138 |     54.2 |        5 |       0.64 |      84 | 160
+seville  |   -55.85 |      125 |     43.5 |       24 |       0.33 |      76 | 160
+
+=== baseline / Threshold 20 mm (same as FAO-56 tables) ===
+site     |   reward | irrig mm | stress d | drain mm | yield t/ha | end day | n
+leuven   |    -8.66 |      123 |     13.8 |       33 |      12.06 |     132 | 160
+nicosia  |   -32.51 |      481 |     44.6 |        2 |       9.90 |     132 | 160
+seville  |   -27.83 |      531 |     32.8 |       16 |      11.63 |     132 | 160
+
+=== baseline / Threshold refill to FC ===
+site     |   reward | irrig mm | stress d | drain mm | yield t/ha | end day | n
+leuven   |    -8.66 |      123 |     13.8 |       33 |      12.06 |     132 | 160
+nicosia  |   -32.51 |      481 |     44.6 |        2 |       9.90 |     132 | 160
+seville  |   -27.83 |      531 |     32.8 |       16 |      11.63 |     132 | 160
