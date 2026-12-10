@@ -287,3 +287,14 @@ agents/xai/shap_analysis.py; explains expected irrigation (mm) = Σ P(action) ×
 - Informed's reliance on wp + fc stays ~37% after fine-tuning: SHAP shares show how much,
   not how an input is used; the failure is not explained by over-reliance on parameters.
 - Zero-shot vs home = same model on different days; the real comparison is zero-shot vs fine-tuned.
+## Caution intervention: causal test (8 Dec) ★
+agents/xai/caution_intervention.py: same trained agents, reading shown δ mm drier (δ = 5/10/15/20),
+nothing retrained; 10 seeds, 10 unseen soils x 8 test years per site.
+- FAO-56 home: every offset hurts (+10 mm: A -0.4 to -1.8, informed -0.8 to -1.4; 0/10 seeds improve at ≥10 mm, except A Leuven 3/10).
+- AquaCrop zero-shot, +10 mm: A Nicosia +3.78 (9/10), Seville +2.59 (9/10), Leuven +0.91 (8/10);
+  informed Nicosia +5.26 (7/10), Seville +4.32 (7/10), Leuven +0.86 (7/10). Sweet spot ~10-15 mm; +20 mm declines.
+- Stressed days, Nicosia: informed 21.4 → 5.9, A 14.3 → 4.4 at +10 mm (~+50 mm water).
+- Spearman(reward without offset, gain at +10 mm), hot sites, 20 agents = -0.96 (p = 2e-11):
+  least cautious agents gain most.
+- A + 10 mm ≈ fine-tuned A (Nicosia -14.5 vs -14.5, Seville -15.0 vs -15.0; rough: 10 vs 20 soils).
+- Conclusion: caution causally trades home efficiency for robustness to model change.
