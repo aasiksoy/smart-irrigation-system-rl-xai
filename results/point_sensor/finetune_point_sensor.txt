@@ -1,0 +1,56 @@
+[1.2 min] blind, seed 0 done
+[2.3 min] informed, seed 0 done
+[3.5 min] A, seed 0 done
+[4.6 min] blind, seed 1 done
+[5.8 min] informed, seed 1 done
+[6.9 min] A, seed 1 done
+[8.0 min] blind, seed 2 done
+[9.2 min] informed, seed 2 done
+[10.4 min] A, seed 2 done
+[11.5 min] blind, seed 3 done
+[12.6 min] informed, seed 3 done
+[13.8 min] A, seed 3 done
+[14.9 min] blind, seed 4 done
+[16.1 min] informed, seed 4 done
+[17.2 min] A, seed 4 done
+[18.4 min] blind, seed 5 done
+[19.5 min] informed, seed 5 done
+[20.7 min] A, seed 5 done
+[21.8 min] blind, seed 6 done
+[23.0 min] informed, seed 6 done
+[24.1 min] A, seed 6 done
+[25.3 min] blind, seed 7 done
+[26.4 min] informed, seed 7 done
+[27.6 min] A, seed 7 done
+[28.7 min] blind, seed 8 done
+[29.9 min] informed, seed 8 done
+[31.0 min] A, seed 8 done
+[32.2 min] blind, seed 9 done
+[33.3 min] informed, seed 9 done
+[34.5 min] A, seed 9 done
+
+=== Point sensor 20-30 cm: zero-shot vs. fine-tuned with that sensor (10 seeds, 10 unseen soils x 8 test years per site) ===
+
+leuven
+condition                                      |           blind |        informed |               A | A stressed d | A irrigation
+zero-shot, point sensor                        |    -9.86 ± 0.43 |    -7.97 ± 0.47 |    -7.84 ± 0.22 |          7.4 |       176 mm
+fine-tuned with point sensor                   |    -8.19 ± 0.87 |    -5.92 ± 0.30 |    -6.68 ± 0.41 |          5.4 |       176 mm
+fine-tuned with root-zone average (reference)  |    -9.39 ± 1.16 |    -3.65 ± 0.12 |    -4.83 ± 0.42 |          4.0 |       151 mm
+
+nicosia
+condition                                      |           blind |        informed |               A | A stressed d | A irrigation
+zero-shot, point sensor                        |   -28.75 ± 2.41 |   -26.97 ± 2.27 |   -25.65 ± 1.50 |         25.6 |       521 mm
+fine-tuned with point sensor                   |   -20.62 ± 1.79 |   -17.87 ± 1.00 |   -17.58 ± 1.36 |         11.3 |       643 mm
+fine-tuned with root-zone average (reference)  |   -22.13 ± 6.25 |   -12.96 ± 0.59 |   -14.40 ± 0.77 |          5.8 |       631 mm
+
+seville
+condition                                      |           blind |        informed |               A | A stressed d | A irrigation
+zero-shot, point sensor                        |   -26.92 ± 1.58 |   -24.69 ± 2.41 |   -23.61 ± 1.44 |         22.5 |       562 mm
+fine-tuned with point sensor                   |   -21.04 ± 1.67 |   -18.10 ± 0.71 |   -17.18 ± 0.56 |          8.9 |       671 mm
+fine-tuned with root-zone average (reference)  |   -22.74 ± 5.78 |   -13.64 ± 0.80 |   -14.77 ± 0.72 |          5.5 |       639 mm
+
+A: reward gained by fine-tuning with the point sensor (vs. zero-shot with it), and the remaining difference to the reference (fine-tuned with root-zone average); mean [95% CI]
+leuven  : gain  +1.17 [±0.24] (better in 10/10 seeds) | vs reference  -1.84 [±0.46]
+nicosia : gain  +8.07 [±1.21] (better in 10/10 seeds) | vs reference  -3.18 [±1.11]
+seville : gain  +6.43 [±1.04] (better in 10/10 seeds) | vs reference  -2.41 [±0.73]
+[34.5 min] done; files in results/point_sensor/
