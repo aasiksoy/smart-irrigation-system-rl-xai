@@ -1,0 +1,66 @@
+nohup: ignoring input
+[1.2 min] blind, seed 0 done
+[2.5 min] informed, seed 0 done
+[3.7 min] A, seed 0 done
+[4.9 min] blind, seed 1 done
+[6.1 min] informed, seed 1 done
+[7.3 min] A, seed 1 done
+[8.6 min] blind, seed 2 done
+[9.8 min] informed, seed 2 done
+[11.0 min] A, seed 2 done
+[12.2 min] blind, seed 3 done
+[13.5 min] informed, seed 3 done
+[14.7 min] A, seed 3 done
+[15.9 min] blind, seed 4 done
+[17.1 min] informed, seed 4 done
+[18.4 min] A, seed 4 done
+[19.6 min] blind, seed 5 done
+[20.8 min] informed, seed 5 done
+[22.0 min] A, seed 5 done
+[23.2 min] blind, seed 6 done
+[24.4 min] informed, seed 6 done
+[25.7 min] A, seed 6 done
+[26.9 min] blind, seed 7 done
+[28.1 min] informed, seed 7 done
+[29.3 min] A, seed 7 done
+[30.5 min] blind, seed 8 done
+[31.7 min] informed, seed 8 done
+[33.0 min] A, seed 8 done
+[34.2 min] blind, seed 9 done
+[35.4 min] informed, seed 9 done
+[36.6 min] A, seed 9 done
+
+=== AquaCrop zero-shot (no retraining): one vs. several sensor depths (10 seeds, 10 unseen soils x 8 test years per site) ===
+
+leuven
+sensor                           |           blind |        informed |               A | A stressed d | A irrigation
+root-zone average (as trained)   |   -10.57 ± 0.71 |    -5.26 ± 1.20 |    -5.82 ± 0.95 |          6.0 |       143 mm
+point sensor 20-30 cm            |    -9.86 ± 0.43 |    -7.97 ± 0.47 |    -7.84 ± 0.22 |          7.4 |       176 mm
+2 sensors (15, 45 cm)            |   -10.49 ± 0.78 |    -5.54 ± 0.26 |    -6.22 ± 0.58 |          5.0 |       163 mm
+3 sensors (15, 35, 55 cm)        |   -11.37 ± 0.84 |    -9.15 ± 3.38 |    -8.12 ± 1.69 |          9.7 |       137 mm
+
+nicosia
+sensor                           |           blind |        informed |               A | A stressed d | A irrigation
+root-zone average (as trained)   |   -27.15 ± 3.33 |   -19.41 ± 5.83 |   -18.31 ± 3.30 |         14.3 |       608 mm
+point sensor 20-30 cm            |   -28.75 ± 2.41 |   -26.97 ± 2.27 |   -25.65 ± 1.50 |         25.6 |       521 mm
+2 sensors (15, 45 cm)            |   -26.62 ± 3.26 |   -19.55 ± 3.21 |   -18.26 ± 2.04 |         14.8 |       592 mm
+3 sensors (15, 35, 55 cm)        |   -29.54 ± 3.88 |  -35.65 ± 17.67 |   -24.28 ± 5.64 |         23.6 |       562 mm
+
+seville
+sensor                           |           blind |        informed |               A | A stressed d | A irrigation
+root-zone average (as trained)   |   -25.79 ± 2.68 |   -19.23 ± 5.17 |   -17.53 ± 2.72 |         12.3 |       618 mm
+point sensor 20-30 cm            |   -26.92 ± 1.58 |   -24.69 ± 2.41 |   -23.61 ± 1.44 |         22.5 |       562 mm
+2 sensors (15, 45 cm)            |   -25.32 ± 2.45 |   -19.17 ± 2.90 |   -17.34 ± 1.55 |         12.6 |       609 mm
+3 sensors (15, 35, 55 cm)        |   -27.82 ± 2.98 |  -31.62 ± 15.59 |   -21.73 ± 4.61 |         18.7 |       586 mm
+
+A's reward change vs. the root-zone average it was trained with (mean [95% CI], seeds worse); negative = worse
+point sensor 20-30 cm        leuven  :  -2.03 [±0.64]  worse in 10/10 seeds
+point sensor 20-30 cm        nicosia :  -7.34 [±1.71]  worse in 10/10 seeds
+point sensor 20-30 cm        seville :  -6.08 [±1.08]  worse in 10/10 seeds
+2 sensors (15, 45 cm)        leuven  :  -0.40 [±0.38]  worse in 7/10 seeds
+2 sensors (15, 45 cm)        nicosia :  +0.05 [±1.03]  worse in 6/10 seeds
+2 sensors (15, 45 cm)        seville :  +0.19 [±0.92]  worse in 6/10 seeds
+3 sensors (15, 35, 55 cm)    leuven  :  -2.30 [±0.63]  worse in 10/10 seeds
+3 sensors (15, 35, 55 cm)    nicosia :  -5.97 [±2.10]  worse in 10/10 seeds
+3 sensors (15, 35, 55 cm)    seville :  -4.20 [±1.52]  worse in 10/10 seeds
+[36.6 min] done; files in results/point_sensor/

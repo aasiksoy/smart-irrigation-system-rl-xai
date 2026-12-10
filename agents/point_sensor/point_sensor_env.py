@@ -13,19 +13,24 @@ from simulator.aquacrop_irrigation_env import AquacropIrrigationEnv
 
 class PointSensorAquacropEnv(AquacropIrrigationEnv):
     def __init__(self, *args, sensor_depth=None, **kwargs):
-        """sensor_depth: (top, bottom) in metres, or None for the root-zone average (as trained)."""
+        """sensor_depth: (top, bottom) in metres; or a list of such ranges for several sensors whose
+        readings are averaged; or None for the root-zone average (as trained)."""
         self.sensor_depth = sensor_depth
         super().__init__(*args, **kwargs)
 
     def _sensor_weights(self):
-        """Weight of each soil layer in the reading: its overlap with the sensor's depth range."""
+        """Weight of each soil layer in the reading. sensor_depth is one (top, bottom) range, or a list
+        of ranges = several sensors at different depths whose readings are averaged (a profile probe)."""
         dz = self.soil.profile["dz"].to_numpy(dtype=float)
         top = np.cumsum(dz) - dz
-        lo, hi = self.sensor_depth
-        overlap = np.clip(np.minimum(top + dz, hi) - np.maximum(top, lo), 0.0, None)
-        if overlap.sum() <= 0.0:
-            raise ValueError(f"sensor depth {self.sensor_depth} is outside the soil profile")
-        return overlap / overlap.sum()
+        ranges = [self.sensor_depth] if np.isscalar(self.sensor_depth[0]) else list(self.sensor_depth)
+        weights = np.zeros_like(dz)
+        for lo, hi in ranges:
+            overlap = np.clip(np.minimum(top + dz, hi) - np.maximum(top, lo), 0.0, None)
+            if overlap.sum() <= 0.0:
+                raise ValueError(f"sensor depth {(lo, hi)} is outside the soil profile")
+            weights += overlap / overlap.sum() / len(ranges)
+        return weights
 
     def _read_sensor(self):
         if self.sensor_depth is None:
